@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilviLink Remote | CerradoCore Sistemas</title>
+  <meta name="description" content="Plataforma de Operação Remota e Conectividade Inteligente no Campo — CerradoCore Sistemas Ltda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petroleo: { DEFAULT: '#0B2545', mid: '#153E6C', dark: '#061529' },
+            floresta: { DEFAULT: '#2D6A4F', vibrant: '#3E8E6B', soft: '#E7F4EE' },
+            ambar: { DEFAULT: '#F77F00', bright: '#FF9E00', soft: '#FFF4E5' },
+            grafite: '#1E293B',
+            celulose: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            'glow-ambar': '0 10px 25px -5px rgba(247, 127, 0, 0.45)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes corePulse {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.12); }
+    }
+    .core-pulse {
+      transform-origin: 50px 50px;
+      animation: corePulse 3s ease-in-out infinite;
+    }
+    .btn-ambar-vibrant {
+      background: linear-gradient(135deg, #F77F00 0%, #FF9E00 100%);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-ambar-vibrant:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(247, 127, 0, 0.65);
+      filter: brightness(1.05);
+    }
+    /* Barra de Menu Principal Destacada + Efeito Hover + Submenu Dropdown */
+    .main-menu-bar {
+      background: linear-gradient(135deg, #0B2545 0%, #153E6C 60%, #0B2545 100%);
+      border-bottom: 3px solid #F77F00;
+      box-shadow: 0 10px 25px -5px rgba(11, 37, 69, 0.35);
+    }
+    .menu-item-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 0.75rem;
+      color: #F8FAFC;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .menu-item-btn:hover,
+    .menu-dropdown-wrapper:hover > .menu-item-btn,
+    .menu-item-btn:focus-visible {
+      background: linear-gradient(135deg, #F77F00 0%, #FF9E00 100%);
+      color: #FFFFFF;
+      border-color: #FF9E00;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(247, 127, 0, 0.55);
+    }
+    .menu-dropdown-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .menu-dropdown-wrapper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 12px;
+    }
+    .submenu-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 230px;
+      background: #0B2545;
+      border: 1px solid rgba(247, 127, 0, 0.45);
+      border-top: 3px solid #F77F00;
+      border-radius: 0.9rem;
+      padding: 0.45rem;
+      box-shadow: 0 20px 38px -10px rgba(6, 21, 41, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 60;
+    }
+    .menu-dropdown-wrapper:hover .submenu-panel,
+    .menu-dropdown-wrapper:focus-within .submenu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .submenu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 0.6rem 0.9rem;
+      border-radius: 0.6rem;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .submenu-link:hover {
+      background: linear-gradient(135deg, #2D6A4F 0%, #3E8E6B 100%);
+      color: #FFFFFF;
+      padding-left: 1.15rem;
+      box-shadow: 0 4px 12px rgba(45, 106, 79, 0.4);
+    }
+    .submenu-link:hover .submenu-arrow {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+    .submenu-arrow {
+      opacity: 0.45;
+      transition: all 0.18s ease;
+    }
+    .mobile-menu-link {
+      transition: all 0.18s ease;
+    }
+    .mobile-menu-link:hover {
+      background: linear-gradient(135deg, #F77F00 0%, #FF9E00 100%);
+      color: #FFFFFF;
+      padding-left: 1.25rem;
+    }
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body id="topo" class="bg-celulose text-grafite font-sans antialiased selection:bg-ambar selection:text-white">
+
+  <!-- BARRA DE MENU PRINCIPAL -->
+  <header class="main-menu-bar sticky top-0 z-50 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logotipo Oficial CerradoCore Sistemas -->
+        <button type="button" onclick="showHomePage('topo')" class="flex items-center gap-3 group focus:outline-none text-left" aria-label="CerradoCore Sistemas — SilviLink Remote">
+          <svg class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Símbolo Hexagonal Bipartido CerradoCore Sistemas">
+            <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="#FFFFFF" stroke="#0B2545" stroke-width="3.5" />
+            <path d="M50 6 L11 28 L11 72 L50 94 Z" fill="#0B2545" />
+            <path d="M46 24 H31 L24 31 V43" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="45" r="3" fill="#FF9E00" />
+            <path d="M46 50 H21" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="19" cy="50" r="3" fill="#60A5FA" />
+            <path d="M46 76 H32 L25 69 V59" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="25" cy="57" r="3" fill="#93C5FD" />
+            <path d="M50 6 L89 28 L89 72 L50 94 Z" fill="#2D6A4F" />
+            <path d="M54 20 C72 25 81 41 78 60 C75 72 65 80 54 83 C53 62 53 40 54 20 Z" fill="#3E8E6B" stroke="#D8F3DC" stroke-width="2" />
+            <path d="M54 26 V79" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M54 38 L68 32" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" />
+            <circle cx="69" cy="31.5" r="2.2" fill="#FF9E00" />
+            <path d="M54 51 L72 45" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" />
+            <circle cx="73" cy="44.5" r="2.2" fill="#FFFFFF" />
+            <path d="M54 64 L68 60" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" />
+            <circle cx="69" cy="59.5" r="2.2" fill="#FF9E00" />
+            <line x1="50" y1="6" x2="50" y2="94" stroke="#FFFFFF" stroke-width="2" />
+            <circle cx="50" cy="50" r="13" fill="#F77F00" class="core-pulse" />
+            <circle cx="50" cy="50" r="8.5" fill="#F77F00" stroke="#FFFFFF" stroke-width="2.5" />
+            <circle cx="50" cy="50" r="3" fill="#FFF3E0" />
+          </svg>
+          <div class="flex flex-col leading-none">
+            <div class="text-xl sm:text-2xl tracking-tight font-display">
+              <span class="font-bold text-emerald-400">Cerrado</span><span class="font-extrabold text-white">Core</span>
+            </div>
+            <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.28em] text-slate-300 uppercase mt-1">
+              SISTEMAS
+            </span>
+          </div>
+        </button>
+
+        <!-- Barra de Menu Principal Destacada (04 Botões + Submenu em Serviços) -->
+        <nav class="hidden lg:flex items-center gap-2.5" aria-label="Menu Principal">
+          <div class="menu-dropdown-wrapper">
+            <button type="button" onclick="showHomePage('modulos')" class="menu-item-btn" aria-haspopup="true" aria-expanded="false">
+              <span>01 - Serviços</span>
+              <svg class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="submenu-panel" role="menu" aria-label="Submenu de Serviços">
+              <button type="button" onclick="openServiceView('servico-01')" class="submenu-link" role="menuitem">
+                <span>Serviço 01</span>
+                <span class="submenu-arrow">→</span>
+              </button>
+              <button type="button" onclick="openServiceView('servico-02')" class="submenu-link" role="menuitem">
+                <span>Serviço 02</span>
+                <span class="submenu-arrow">→</span>
+              </button>
+              <button type="button" onclick="openServiceView('servico-03')" class="submenu-link" role="menuitem">
+                <span>Serviço 03</span>
+                <span class="submenu-arrow">→</span>
+              </button>
+              <button type="button" onclick="openServiceView('servico-04')" class="submenu-link" role="menuitem">
+                <span>Serviço 04</span>
+                <span class="submenu-arrow">→</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" onclick="showHomePage('identificacao')" class="menu-item-btn">
+            <span>02 - Sobre nós</span>
+          </button>
+
+          <button type="button" onclick="showHomePage('kpis')" class="menu-item-btn">
+            <span>03 - Provas | Cases</span>
+          </button>
+
+          <button type="button" onclick="showHomePage('implantacao')" class="menu-item-btn">
+            <span>04 - Contato</span>
+          </button>
+        </nav>
+
+        <!-- Botão de Acesso Rápido ao Console Interativo IHM + Botão Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="showHomePage('console-ihm')" class="hidden sm:inline-flex items-center gap-2 btn-ambar-vibrant text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-glow-ambar">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+            <span>Console Interativo IHM</span>
+          </button>
+          <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2.5 rounded-xl text-white hover:bg-white/15 border border-white/15 focus:outline-none" aria-label="Abrir Menu" aria-expanded="false">
+            <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-petroleo-dark border-t border-ambar/40 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+      <div class="rounded-xl bg-white/5 border border-white/10 overflow-hidden">
+        <button type="button" id="mobile-servicos-toggle" class="mobile-menu-link w-full flex items-center justify-between px-4 py-3 text-sm font-bold text-white" aria-expanded="false">
+          <span>01 - Serviços</span>
+          <svg id="mobile-servicos-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="mobile-servicos-submenu" class="hidden bg-petroleo/90 border-t border-white/10 px-3 py-2 space-y-1">
+          <button type="button" onclick="openServiceView('servico-01'); closeMobileDrawer();" class="mobile-menu-link w-full text-left block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200">Serviço 01</button>
+          <button type="button" onclick="openServiceView('servico-02'); closeMobileDrawer();" class="mobile-menu-link w-full text-left block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200">Serviço 02</button>
+          <button type="button" onclick="openServiceView('servico-03'); closeMobileDrawer();" class="mobile-menu-link w-full text-left block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200">Serviço 03</button>
+          <button type="button" onclick="openServiceView('servico-04'); closeMobileDrawer();" class="mobile-menu-link w-full text-left block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200">Serviço 04</button>
+        </div>
+      </div>
+
+      <button type="button" onclick="showHomePage('identificacao'); closeMobileDrawer();" class="mobile-menu-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold text-white bg-white/5 border border-white/10">02 - Sobre nós</button>
+      <button type="button" onclick="showHomePage('kpis'); closeMobileDrawer();" class="mobile-menu-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold text-white bg-white/5 border border-white/10">03 - Provas | Cases</button>
+      <button type="button" onclick="showHomePage('implantacao'); closeMobileDrawer();" class="mobile-menu-link w-full text-left block px-4 py-3 rounded-xl text-sm font-bold text-white bg-white/5 border border-white/10">04 - Contato</button>
+
+      <div class="pt-2">
+        <button type="button" onclick="showHomePage('console-ihm'); closeMobileDrawer();" class="block text-center w-full btn-ambar-vibrant text-white font-display font-bold text-sm py-3 rounded-xl">
+          Abrir Console Interativo IHM
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL (INDEX.HTML) -->
+  <main id="home-view">
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-petroleo-dark via-petroleo to-floresta text-white py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-mono uppercase tracking-wider text-amber-300">
+              <span class="w-2 h-2 rounded-full bg-ambar"></span>
+              Unidade Ribas do Rio Pardo / MS • Projeto Cerrado
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              SilviLink <span class="text-ambar">Remote</span><br/>
+              <span class="text-2xl sm:text-3xl font-bold text-slate-200">Operação Remota &amp; Conectividade Inteligente no Campo</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+              Plataforma de telemetria industrial, comando remoto de maquinário florestal e conectividade híbrida de baixa latência desenvolvida pela <strong>CerradoCore Sistemas Ltda.</strong>
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#console-ihm" class="btn-ambar-vibrant text-white font-display font-bold text-sm px-7 py-3.5 rounded-xl shadow-glow-ambar">
+                Testar Console IHM Ao Vivo
+              </a>
+              <a href="#modulos" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 font-display font-bold text-sm text-white transition-all">
+                Explorar 04 Serviços
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-petroleo-dark/80 backdrop-blur-md border border-white/15 rounded-2xl p-6 shadow-2xl space-y-5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">● Status da Rede Híbrida</span>
+                <span class="font-mono text-xs text-slate-400">LTE / LEO SAT / MESH</span>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <div class="text-xs text-slate-400">Latência Média</div>
+                  <div class="font-mono text-2xl font-extrabold text-ambar mt-1">28 ms</div>
+                  <div class="text-[11px] text-emerald-400 mt-1">Comando em tempo real</div>
+                </div>
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <div class="text-xs text-slate-400">Disponibilidade</div>
+                  <div class="font-mono text-2xl font-extrabold text-white mt-1">99,94%</div>
+                  <div class="text-[11px] text-emerald-400 mt-1">Failover automático</div>
+                </div>
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <div class="text-xs text-slate-400">Frota Conectada</div>
+                  <div class="font-mono text-2xl font-extrabold text-white mt-1">142 Unid.</div>
+                  <div class="text-[11px] text-slate-300 mt-1">Harvesters &amp; Forwarders</div>
+                </div>
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <div class="text-xs text-slate-400">Redução de Risco</div>
+                  <div class="font-mono text-2xl font-extrabold text-emerald-400 mt-1">-84%</div>
+                  <div class="text-[11px] text-slate-300 mt-1">Exposição em área crítica</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 - SERVIÇOS (MÓDULOS) -->
+    <section id="modulos" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-floresta">01 - Portfólio Técnico</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-petroleo mt-1">Nossos 04 Serviços Especializados</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Acesse cada frente operacional diretamente pelo submenu <strong>01 - Serviços</strong> na barra superior ou pelos cartões abaixo.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <button type="button" onclick="openServiceView('servico-01')" class="text-left group bg-white rounded-2xl p-6 border border-slate-200 hover:border-ambar shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-petroleo text-white font-mono text-xs font-bold">SERVIÇO 01</span>
+            <h3 class="font-display text-xl font-bold text-petroleo mt-4 group-hover:text-ambar transition-colors">Conectividade Híbrida de Campo</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Backbone 4G/5G privado integrado a constelações LEO e rádio Mesh para cobertura contínua em talhões remotos.</p>
+          </div>
+          <div class="w-full mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-floresta group-hover:text-ambar">
+            <span>Ver especificação</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openServiceView('servico-02')" class="text-left group bg-white rounded-2xl p-6 border border-slate-200 hover:border-ambar shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-floresta text-white font-mono text-xs font-bold">SERVIÇO 02</span>
+            <h3 class="font-display text-xl font-bold text-petroleo mt-4 group-hover:text-ambar transition-colors">SilviLink Remote IHM</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Teleoperação assistida, visão computacional multi-câmera e controle remoto seguro de máquinas florestais.</p>
+          </div>
+          <div class="w-full mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-floresta group-hover:text-ambar">
+            <span>Ver especificação</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openServiceView('servico-03')" class="text-left group bg-white rounded-2xl p-6 border border-slate-200 hover:border-ambar shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-petroleo text-white font-mono text-xs font-bold">SERVIÇO 03</span>
+            <h3 class="font-display text-xl font-bold text-petroleo mt-4 group-hover:text-ambar transition-colors">Telemetria &amp; Gêmeo Digital</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Monitoramento CAN-Bus em tempo real, manutenção preditiva e rastreabilidade silvicultural georreferenciada.</p>
+          </div>
+          <div class="w-full mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-floresta group-hover:text-ambar">
+            <span>Ver especificação</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openServiceView('servico-04')" class="text-left group bg-white rounded-2xl p-6 border border-slate-200 hover:border-ambar shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-floresta text-white font-mono text-xs font-bold">SERVIÇO 04</span>
+            <h3 class="font-display text-xl font-bold text-petroleo mt-4 group-hover:text-ambar transition-colors">Centro de Controle &amp; NOC 24/7</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Operação assistida 24/7, cibersegurança OT/IT e suporte especializado em campo em Ribas do Rio Pardo/MS.</p>
+          </div>
+          <div class="w-full mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-floresta group-hover:text-ambar">
+            <span>Ver especificação</span>
+            <span>→</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONSOLE INTERATIVO IHM -->
+    <section id="console-ihm" class="py-16 bg-petroleo-dark text-white reveal-up">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-ambar">Simulador Operacional</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Console Interativo IHM — SilviLink Remote</h2>
+          </div>
+          <div class="flex flex-wrap gap-2" id="ihm-mode-buttons">
+            <button type="button" data-mode="colheita" class="ihm-btn px-4 py-2 rounded-xl text-xs font-bold bg-ambar text-white transition-colors">Modo Colheita (Harvester)</button>
+            <button type="button" data-mode="baldeio" class="ihm-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition-colors">Modo Baldeio (Forwarder)</button>
+            <button type="button" data-mode="silvicultura" class="ihm-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition-colors">Silvicultura de Precisão</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 bg-petroleo/70 border border-white/15 rounded-2xl p-6">
+          <div class="space-y-4">
+            <div class="text-xs font-mono text-slate-400 uppercase">Unidade Ativa</div>
+            <div id="ihm-unit" class="font-display text-xl font-bold text-emerald-400">HV-04 • Talhão Cerrado Norte</div>
+            <p id="ihm-desc" class="text-sm text-slate-300 leading-relaxed">
+              Cabeçote processador operando em modo semi-autônomo com controle remoto de baixa latência e corte otimizado por diâmetro.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button type="button" id="ihm-boost-btn" class="px-4 py-2 rounded-lg bg-floresta hover:bg-floresta-vibrant text-xs font-bold text-white transition-colors">
+                Alternar Prioridade QoS
+              </button>
+              <span id="ihm-qos-badge" class="font-mono text-xs text-ambar">QoS: ULTRA-LOW LATENCY</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-petroleo-dark/90 p-4 rounded-xl border border-white/10">
+              <div class="text-xs text-slate-400">Sinal Link Híbrido</div>
+              <div id="ihm-signal" class="font-mono text-2xl font-extrabold text-emerald-400 mt-1">-64 dBm</div>
+              <div class="text-[11px] text-slate-400 mt-1">5G Privado + LEO</div>
+            </div>
+            <div class="bg-petroleo-dark/90 p-4 rounded-xl border border-white/10">
+              <div class="text-xs text-slate-400">Latência Comando</div>
+              <div id="ihm-latency" class="font-mono text-2xl font-extrabold text-ambar mt-1">24 ms</div>
+              <div class="text-[11px] text-slate-400 mt-1">Jitter &lt; 3 ms</div>
+            </div>
+            <div class="bg-petroleo-dark/90 p-4 rounded-xl border border-white/10">
+              <div class="text-xs text-slate-400">Produtividade</div>
+              <div id="ihm-prod" class="font-mono text-2xl font-extrabold text-white mt-1">48,6 m³/h</div>
+              <div class="text-[11px] text-emerald-400 mt-1">+14% vs meta</div>
+            </div>
+            <div class="bg-petroleo-dark/90 p-4 rounded-xl border border-white/10">
+              <div class="text-xs text-slate-400">Segurança Operacional</div>
+              <div id="ihm-safety" class="font-mono text-2xl font-extrabold text-emerald-400 mt-1">100% OK</div>
+              <div class="text-[11px] text-slate-400 mt-1">LiDAR Perimetral Ativo</div>
+            </div>
+          </div>
+
+          <div class="bg-petroleo-dark/90 p-4 rounded-xl border border-white/10 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-slate-400">LOG TELEMETRIA CAN-BUS</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            </div>
+            <pre id="ihm-log" class="font-mono text-[11px] text-emerald-300 mt-3 overflow-x-auto leading-relaxed">[18:45:01] LINK_SYNC: 5G-PRI + STARLINK-LEO OK
+[18:45:04] HYD_PRESS: 285 bar | TEMP: 62°C
+[18:45:08] REMOTE_IHM: Frame 60fps @ 24ms</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 - SOBRE NÓS -->
+    <section id="identificacao" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-up">
+      <div class="grid lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-floresta">02 - Sobre Nós</span>
+          <h2 class="font-display text-3xl font-extrabold text-petroleo">CerradoCore Sistemas Ltda.</h2>
+          <p class="text-slate-600 leading-relaxed">
+            Especializada em engenharia de automação florestal, conectividade crítica e sistemas embarcados de missão contínua. Atuamos em parceria estratégica para elevar a eficiência operacional e retirar operadores de zonas de risco no campo em Mato Grosso do Sul.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-xl bg-celulose border border-slate-200">
+              <div class="font-display font-extrabold text-petroleo text-lg">Foco Florestal</div>
+              <div class="text-xs text-slate-600 mt-1">Arquitetura dedicada à silvicultura e colheita em larga escala.</div>
+            </div>
+            <div class="p-4 rounded-xl bg-celulose border border-slate-200">
+              <div class="font-display font-extrabold text-floresta text-lg">Engenharia Local</div>
+              <div class="text-xs text-slate-600 mt-1">Equipe residente em Ribas do Rio Pardo / MS com SLA dedicado.</div>
+            </div>
+            <div class="p-4 rounded-xl bg-celulose border border-slate-200">
+              <div class="font-display font-extrabold text-ambar text-lg">Padrão Industrial</div>
+              <div class="text-xs text-slate-600 mt-1">Hardware IP67, redundância dupla e criptografia ponta a ponta.</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-gradient-to-br from-petroleo to-floresta text-white rounded-2xl p-7 space-y-4">
+          <div class="font-mono text-xs uppercase tracking-wider text-amber-300">Identificação Institucional</div>
+          <ul class="space-y-3 text-sm">
+            <li class="flex justify-between border-b border-white/15 pb-2"><span class="text-slate-300">Empresa:</span> <strong>CerradoCore Sistemas Ltda.</strong></li>
+            <li class="flex justify-between border-b border-white/15 pb-2"><span class="text-slate-300">Plataforma:</span> <strong>SilviLink Remote v3</strong></li>
+            <li class="flex justify-between border-b border-white/15 pb-2"><span class="text-slate-300">Base Operacional:</span> <strong>Ribas do Rio Pardo / MS</strong></li>
+            <li class="flex justify-between"><span class="text-slate-300">Operação:</span> <strong>24/7 Missão Crítica</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 - PROVAS | CASES & KPIs -->
+    <section id="kpis" class="py-16 bg-slate-100 border-y border-slate-200 reveal-up">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-floresta">03 - Provas | Cases &amp; Resultados</span>
+          <h2 class="font-display text-3xl font-extrabold text-petroleo mt-1">Indicadores Comprovados em Operação</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="font-mono text-3xl font-extrabold text-floresta">+18,5%</div>
+            <div class="font-display font-bold text-petroleo mt-2">Disponibilidade Mecânica</div>
+            <p class="text-xs text-slate-600 mt-1">Diagnóstico remoto antecipado de falhas hidráulicas e eletrônicas via CAN-Bus.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="font-mono text-3xl font-extrabold text-ambar">-32%</div>
+            <div class="font-display font-bold text-petroleo mt-2">Tempo de Deslocamento</div>
+            <p class="text-xs text-slate-600 mt-1">Troca de turno instantânea diretamente do Centro de Operação Remota.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="font-mono text-3xl font-extrabold text-petroleo">99,94%</div>
+            <div class="font-display font-bold text-petroleo mt-2">Uptime de Conectividade</div>
+            <p class="text-xs text-slate-600 mt-1">Bonding inteligente entre rede celular privada, rádio Mesh e satélite LEO.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="font-mono text-3xl font-extrabold text-floresta">Zero</div>
+            <div class="font-display font-bold text-petroleo mt-2">Incidentes em Áreas Declivosas</div>
+            <p class="text-xs text-slate-600 mt-1">Operação 100% remota em talhões de alta declividade e condições adversas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 - CONTATO & IMPLANTAÇÃO -->
+    <section id="implantacao" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-up">
+      <div class="bg-petroleo rounded-3xl p-8 sm:p-12 text-white grid lg:grid-cols-12 gap-10 items-center shadow-xl">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-ambar">04 - Contato &amp; Implantação</span>
+          <h2 class="font-display text-3xl font-extrabold">Agende uma Demonstração Técnica</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Nossa equipe de engenharia em Ribas do Rio Pardo / MS está pronta para estruturar o piloto técnico do SilviLink Remote na sua operação florestal.
+          </p>
+          <div class="space-y-2 text-sm pt-2">
+            <div>📍 <strong>Unidade MS:</strong> Ribas do Rio Pardo — Mato Grosso do Sul</div>
+            <div>✉️ <strong>E-mail:</strong> contato@cerradocore.com.br</div>
+            <div>🕒 <strong>Suporte NOC:</strong> Atendimento Técnico 24/7</div>
+          </div>
+        </div>
+        <form id="contact-form" class="lg:col-span-6 bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/15 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nome Completo</label>
+              <input type="text" required placeholder="Seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-petroleo-dark/80 border border-white/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-ambar" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">E-mail Corporativo</label>
+              <input type="email" required placeholder="voce@empresa.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-petroleo-dark/80 border border-white/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-ambar" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Serviço de Interesse</label>
+            <select id="contact-service-select" class="w-full px-3.5 py-2.5 rounded-xl bg-petroleo-dark/80 border border-white/20 text-sm text-white focus:outline-none focus:border-ambar">
+              <option value="servico-01">Serviço 01 — Conectividade Híbrida de Campo</option>
+              <option value="servico-02" selected>Serviço 02 — SilviLink Remote IHM</option>
+              <option value="servico-03">Serviço 03 — Telemetria &amp; Gêmeo Digital</option>
+              <option value="servico-04">Serviço 04 — Centro de Controle &amp; NOC 24/7</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Mensagem / Escopo</label>
+            <textarea rows="3" placeholder="Descreva sua frota ou necessidade operacional..." class="w-full px-3.5 py-2.5 rounded-xl bg-petroleo-dark/80 border border-white/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-ambar"></textarea>
+          </div>
+          <button type="submit" class="w-full btn-ambar-vibrant text-white font-display font-bold text-sm py-3 rounded-xl shadow-glow-ambar">
+            Solicitar Contato Técnico
+          </button>
+          <p id="contact-feedback" class="hidden text-xs text-emerald-300 font-semibold text-center pt-1">
+            Solicitação registrada! Nossa equipe entrará em contato em breve.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISUALIZAÇÃO INDIVIDUAL DE SERVIÇO (servico-01.html a servico-04.html) -->
+  <section id="service-detail-view" class="hidden py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <button type="button" onclick="showHomePage('modulos')" class="inline-flex items-center gap-2 text-xs font-bold text-floresta hover:text-ambar mb-6 transition-colors">
+      ← Voltar para a Página Inicial
+    </button>
+    <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span id="srv-badge" class="inline-block px-3.5 py-1 rounded-lg bg-petroleo text-white font-mono text-xs font-bold uppercase">Serviço 01</span>
+        <span id="srv-file-tag" class="font-mono text-xs text-slate-400 bg-slate-100 px-3 py-1 rounded-lg">arquivo: servico-01.html</span>
+      </div>
+      <h1 id="srv-title" class="font-display text-3xl sm:text-4xl font-extrabold text-petroleo">Conectividade Híbrida de Campo</h1>
+      <p id="srv-desc" class="text-base text-slate-600 leading-relaxed"></p>
+      <div class="pt-4 border-t border-slate-100">
+        <h2 class="font-display text-lg font-bold text-petroleo mb-4">Principais Entregas Técnicas</h2>
+        <ul id="srv-deliverables" class="space-y-3 text-sm text-slate-700"></ul>
+      </div>
+      <div class="pt-6 flex flex-wrap gap-4">
+        <button type="button" id="srv-cta-proposta" class="btn-ambar-vibrant text-white font-display font-bold text-sm px-6 py-3 rounded-xl shadow-glow-ambar">
+          Solicitar Proposta para Serviço 01
+        </button>
+        <button type="button" onclick="showHomePage('console-ihm')" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-petroleo font-display font-bold text-sm transition-colors">
+          Testar Console IHM
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-petroleo-dark text-slate-300 border-t border-white/10 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-display text-lg font-extrabold text-white">
+          <span class="text-emerald-400">Cerrado</span>Core Sistemas Ltda.
+        </div>
+        <p class="text-xs text-slate-400 mt-1">
+          Plataforma SilviLink Remote • Operação Remota e Conectividade Florestal • Ribas do Rio Pardo / MS
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-xs font-semibold">
+        <button type="button" onclick="showHomePage('topo')" class="hover:text-ambar transition-colors">Início</button>
+        <button type="button" onclick="openServiceView('servico-01')" class="hover:text-ambar transition-colors">Serviço 01</button>
+        <button type="button" onclick="openServiceView('servico-02')" class="hover:text-ambar transition-colors">Serviço 02</button>
+        <button type="button" onclick="openServiceView('servico-03')" class="hover:text-ambar transition-colors">Serviço 03</button>
+        <button type="button" onclick="openServiceView('servico-04')" class="hover:text-ambar transition-colors">Serviço 04</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dados completos das 4 páginas individuais de serviços (servico-01.html a servico-04.html)
+    const servicesData = {
+      'servico-01': {
+        badge: 'Serviço 01',
+        file: 'servico-01.html',
+        title: 'Conectividade Híbrida de Campo',
+        desc: 'Arquitetura multi-link (4G/5G privado, rádio Mesh industrial e satélite LEO) com failover sub-segundo para talhões florestais sem infraestrutura convencional.',
+        deliverables: [
+          'Bonding automático entre LTE/5G privado e satélites de baixa órbita (LEO)',
+          'Antenas veiculares robustecidas IP67 de alto ganho',
+          'Cobertura contínua em áreas remotas de Mato Grosso do Sul'
+        ]
+      },
+      'servico-02': {
+        badge: 'Serviço 02',
+        file: 'servico-02.html',
+        title: 'SilviLink Remote IHM',
+        desc: 'Plataforma de teleoperação assistida e interface homem-máquina remota com streaming de vídeo de ultrabaixa latência e redundância de comandos.',
+        deliverables: [
+          'Latência ponta a ponta inferior a 30 ms para comandos críticos',
+          'Visão computacional 360° com detecção perimetral por LiDAR',
+          'Estação ergonômica remota com feedback háptico e telemetria integrada'
+        ]
+      },
+      'servico-03': {
+        badge: 'Serviço 03',
+        file: 'servico-03.html',
+        title: 'Telemetria & Gêmeo Digital',
+        desc: 'Coleta contínua de dados CAN-Bus J1939, diagnóstico preditivo de falhas e mapeamento georreferenciado em tempo real de cada operação silvicultural.',
+        deliverables: [
+          'Leitura em tempo real de pressão hidráulica, temperatura e consumo',
+          'Alertas preditivos integrados à equipe de manutenção',
+          'Rastreabilidade completa por talhão e operador'
+        ]
+      },
+      'servico-04': {
+        badge: 'Serviço 04',
+        file: 'servico-04.html',
+        title: 'Centro de Controle & NOC 24/7',
+        desc: 'Monitoramento ininterrupto da rede e da frota conectada com equipe especializada residente em Ribas do Rio Pardo/MS e protocolos de cibersegurança OT.',
+        deliverables: [
+          'Operação assistida 24 horas por dia, 7 dias por semana',
+          'Túneis VPN criptografados e segmentação de rede industrial',
+          'Suporte técnico presencial rápido em campo'
+        ]
+      }
+    };
+
+    function openServiceView(serviceKey) {
+      const srv = servicesData[serviceKey];
+      if (!srv) return;
+
+      document.getElementById('home-view').classList.add('hidden');
+      const detailView = document.getElementById('service-detail-view');
+      detailView.classList.remove('hidden');
+
+      document.getElementById('srv-badge').textContent = srv.badge;
+      document.getElementById('srv-file-tag').textContent = 'arquivo: ' + srv.file;
+      document.getElementById('srv-title').textContent = srv.title;
+      document.getElementById('srv-desc').textContent = srv.desc;
+
+      const listEl = document.getElementById('srv-deliverables');
+      listEl.innerHTML = srv.deliverables
+        .map(item => `<li class="flex items-start gap-3"><span class="text-ambar font-bold">✓</span><span>${item}</span></li>`)
+        .join('');
+
+      const ctaBtn = document.getElementById('srv-cta-proposta');
+      ctaBtn.textContent = `Solicitar Proposta para ${srv.badge}`;
+      ctaBtn.onclick = () => {
+        const selectEl = document.getElementById('contact-service-select');
+        if (selectEl) selectEl.value = serviceKey;
+        showHomePage('implantacao');
+      };
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHomePage(sectionId) {
+      document.getElementById('service-detail-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+
+      if (sectionId && sectionId !== 'topo') {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMobileDrawer() {
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const burgerIcon = document.getElementById('burger-icon');
+      const closeIcon = document.getElementById('close-icon');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+        mobileDrawer.classList.add('hidden');
+        burgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Simulador Console Interativo IHM
+      const modes = {
+        colheita: {
+          unit: 'HV-04 • Talhão Cerrado Norte',
+          desc: 'Cabeçote processador operando em modo semi-autônomo com controle remoto de baixa latência e corte otimizado por diâmetro.',
+          signal: '-64 dBm',
+          latency: '24 ms',
+          prod: '48,6 m³/h',
+          log: '[18:45:01] LINK_SYNC: 5G-PRI + STARLINK-LEO OK\n[18:45:04] HYD_PRESS: 285 bar | TEMP: 62°C\n[18:45:08] REMOTE_IHM: Frame 60fps @ 24ms'
+        },
+        baldeio: {
+          unit: 'FW-11 • Corredor Logístico Sul',
+          desc: 'Extração florestal com assistência de rota por LiDAR e visão 360° em alta definição para carregamento de precisão.',
+          signal: '-68 dBm',
+          latency: '27 ms',
+          prod: '54,2 m³/h',
+          log: '[18:46:12] LIDAR_SCAN: Obstáculos 0 | Rota livre\n[18:46:15] LOAD_CELL: 18.4 ton | Estável\n[18:46:19] BONDING: Dual-WAN Ativo @ 27ms'
+        },
+        silvicultura: {
+          unit: 'PL-07 • Frente de Plantio Leste',
+          desc: 'Irrigação localizada, adubação de taxa variável e plantio automatizado com telemetria centimétrica RTK.',
+          signal: '-61 dBm',
+          latency: '21 ms',
+          prod: '3,8 ha/h',
+          log: '[18:47:02] RTK_GNSS: Fixo (precisão 1.5 cm)\n[18:47:06] DOSER_CTRL: Gel + NPK nominal\n[18:47:10] TELEMETRY: Sincronizado com Nuvem'
+        }
+      };
+
+      document.querySelectorAll('.ihm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ihm-btn').forEach(b => {
+            b.classList.remove('bg-ambar', 'text-white');
+            b.classList.add('bg-white/10', 'text-slate-200');
+          });
+          btn.classList.remove('bg-white/10', 'text-slate-200');
+          btn.classList.add('bg-ambar', 'text-white');
+
+          const data = modes[btn.dataset.mode];
+          document.getElementById('ihm-unit').textContent = data.unit;
+          document.getElementById('ihm-desc').textContent = data.desc;
+          document.getElementById('ihm-signal').textContent = data.signal;
+          document.getElementById('ihm-latency').textContent = data.latency;
+          document.getElementById('ihm-prod').textContent = data.prod;
+          document.getElementById('ihm-log').textContent = data.log;
+        });
+      });
+
+      const boostBtn = document.getElementById('ihm-boost-btn');
+      const qosBadge = document.getElementById('ihm-qos-badge');
+      if (boostBtn && qosBadge) {
+        let ultra = true;
+        boostBtn.addEventListener('click', () => {
+          ultra = !ultra;
+          qosBadge.textContent = ultra ? 'QoS: ULTRA-LOW LATENCY' : 'QoS: HIGH THROUGHPUT VIDEO';
+        });
+      }
+
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('contact-feedback').classList.remove('hidden');
+          contactForm.reset();
+        });
+      }
+
+      // Menu Mobile Drawer
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const burgerIcon = document.getElementById('burger-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          const isHidden = mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', !isHidden);
+          burgerIcon.classList.toggle('hidden', isHidden);
+          closeIcon.classList.toggle('hidden', !isHidden);
+          mobileToggle.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Submenu 01 - Serviços no Mobile
+      const mobileServicosToggle = document.getElementById('mobile-servicos-toggle');
+      const mobileServicosSubmenu = document.getElementById('mobile-servicos-submenu');
+      const mobileServicosArrow = document.getElementById('mobile-servicos-arrow');
+      if (mobileServicosToggle && mobileServicosSubmenu) {
+        mobileServicosToggle.addEventListener('click', () => {
+          const isHidden = mobileServicosSubmenu.classList.contains('hidden');
+          mobileServicosSubmenu.classList.toggle('hidden', !isHidden);
+          mobileServicosArrow.classList.toggle('rotate-180', isHidden);
+          mobileServicosToggle.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Animação Reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
